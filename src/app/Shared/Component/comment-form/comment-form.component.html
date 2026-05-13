@@ -1,0 +1,25 @@
+<div class="col-md-6 offset-md-3">
+    <mat-card>
+        <h4 class="text-center bg-primary p-3">{{isInEditMode? 'Update Comment' : 'Add comment'}}</h4>
+        <div class="form-group">
+            <label for="fullname">Fullname</label>
+            <input  #fullname type="text" class="form-control">
+        </div>
+         <div class="form-group">
+            <label for="username">Username</label>
+            <input  #username type="text" class="form-control">
+        </div>
+        <div class="form-group">
+            <label for="comment">Comment</label>
+            <textarea  #comment type="text" class="form-control"></textarea>
+        </div>
+         <div class="form-group">
+            <label for="likes">Likes</label>
+            <input #likes type="text" class="form-control">
+        </div>
+        <div>
+            <button  (click)="onAdd()" *ngIf="!isInEditMode"  mat-raised-button color="primary">Add Comment</button>
+            <button (click)="onUpdate()" *ngIf="isInEditMode" mat-raised-button color="primary">Update Comment</button>
+        </div>
+    </mat-card>
+</div>

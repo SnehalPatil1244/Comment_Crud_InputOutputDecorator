@@ -1,0 +1,13 @@
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            
+            <app-comment-form (emitnewcomment)="onaddcomment($event)"
+            [geteditdata]="editobj"
+            (emitUpdateobj)="onupdate($event)"></app-comment-form>
+            <app-comment-card [getdata]="CommentArr"
+            (emitRemoveId)="onremove($event)"
+            (emitEditObj)="onedit($event)"></app-comment-card>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,22 @@
+<div class="row" *ngIf="getdata.length > 0 ; else : nodata">
+    <div class="col-md-4 mt-4" *ngFor="let comment of getdata;let i = index; trackBy : trackByfunc">
+        <div class="card shadow comment-card h-100">
+            <div class="card-body">
+                <h5>{{comment.fullName}}</h5>
+                <p class="text-muted">@${{comment.username}}</p>
+                <p>{{comment.body}}</p>
+                <hr>
+                <p>👍 Likes : {{comment.likes}}</p>
+            </div>
+
+            <div class="card-footer d-flex justify-content-between">
+                <button (click)="onEdit(comment)" mat-raised-button color="primary" class="btn-sm">Edit</button>
+                <button (click)="onRemove(comment.postId)" mat-raised-button color="warn" class="btn-sm">Remove</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+<ng-template #nodata>
+    <p class="alert alert-info">No Comment !!!</p>
+</ng-template>
